@@ -15,9 +15,7 @@ target_compile_options(pqm-pkcs11 PRIVATE
   -Wextra
   -Wpedantic
   -Werror
-  -fstack-protector-strong
-  -include
-  strings.h)
+  -fstack-protector-strong)
 target_compile_definitions(pqm-pkcs11 PRIVATE _FORTIFY_SOURCE=2)
 target_link_libraries(pqm-pkcs11 PRIVATE Threads::Threads dl)
 set_target_properties(pqm-pkcs11 PROPERTIES OUTPUT_NAME "pqm-pkcs11" PREFIX "lib")

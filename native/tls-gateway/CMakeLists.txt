@@ -68,8 +68,7 @@ check_c_source_compiles([=[
   #error "OpenSSL version macros are unavailable"
   #endif
 
-  #if OPENSSL_VERSION_MAJOR < 3 || \
-      (OPENSSL_VERSION_MAJOR == 3 && OPENSSL_VERSION_MINOR < 5)
+  #if OPENSSL_VERSION_MAJOR < 3 || (OPENSSL_VERSION_MAJOR == 3 && OPENSSL_VERSION_MINOR < 5)
   #error "OpenSSL 3.5 or newer is required"
   #endif
 
