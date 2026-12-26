@@ -83,7 +83,9 @@ jobs:
           cd "openssl-${OPENSSL_VERSION}"
           ./Configure --prefix="${OPENSSL_ROOT}" --openssldir="${OPENSSL_ROOT}/ssl" shared no-tests
           make -j2
-          sudo make install_sw
+          # install_sw omits openssl.cnf, required by the req command used in TLS tests.
+          sudo make install_sw install_ssldirs
+          test -s "${OPENSSL_ROOT}/ssl/openssl.cnf"
           libdir="${OPENSSL_ROOT}/lib64"
           if [[ ! -f "${libdir}/libssl.so" ]]; then
             libdir="${OPENSSL_ROOT}/lib"
@@ -126,6 +128,7 @@ jobs:
           ASAN_OPTIONS: abort_on_error=1:detect_leaks=1:strict_string_checks=1
           UBSAN_OPTIONS: halt_on_error=1:print_stacktrace=1
           GATEWAY: ./build/tls/pqm-tls-gateway
+          OPENSSL: /opt/openssl-3.5/bin/openssl
         run: bash runtime-tests/tls_gateway_smoke.sh
       - name: Run adversarial TLS validation
         shell: bash
